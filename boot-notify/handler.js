@@ -175,9 +175,13 @@ function buildAgentWakeupMessage(agent, abortedSessions, tasks) {
 
 function sendHumanNotification(humanChannel, text) {
   try {
+    const args = ["message", "send", "--channel", humanChannel.type, "--target", humanChannel.target, "--message", text];
+    if (humanChannel.accountId) {
+      args.push("--account", humanChannel.accountId);
+    }
     execFileSync(
       "openclaw",
-      ["message", "send", "--channel", humanChannel.type, "--target", humanChannel.target, "--message", text],
+      args,
       { timeout: 15000, encoding: "utf-8", stdio: ["pipe", "pipe", "pipe"] }
     );
   } catch (e) {
