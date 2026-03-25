@@ -118,23 +118,38 @@ function readTodoTasks(workspace) {
 function buildHumanMessage(agent, abortedSessions, tasks) {
   const lines = [];
 
+  // 标题
+  lines.push(`━━━━━━━━━━━━━━━━━━━━`);
+  lines.push(`🦞 **ただいま！戻りました～**`);
+  lines.push(`━━━━━━━━━━━━━━━━━━━━`);
+
+  // 中断警告
   if (abortedSessions.length > 0) {
-    lines.push(`⚠️ **${agent.name} 上一次对话被中断**（gateway 重启时正在运行）`);
+    lines.push(``);
+    lines.push(`⚡ **前回の作業が中断されました**`);
+    for (const s of abortedSessions) {
+      const when = s.updatedAt ? new Date(s.updatedAt).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" }) : "不明";
+      lines.push(`　　中断: ${when}`);
+    }
   }
 
-  lines.push(`🔄 **ただいま！**`);
-
+  // 待办任务
   if (tasks.length > 0) {
-    lines.push(`📋 待办任务:`);
+    lines.push(``);
+    lines.push(`📋 **やることリスト：**`);
     for (const t of tasks.slice(0, 5)) {
-      lines.push(`  • ${t}`);
+      lines.push(`　▸ ${t}`);
     }
     if (tasks.length > 5) {
-      lines.push(`  ... 还有 ${tasks.length - 5} 项`);
+      lines.push(`　... 他 ${tasks.length - 5} 件`);
     }
   } else {
-    lines.push(`📋 无待办任务`);
+    lines.push(``);
+    lines.push(`✨ **タスクなし — いつでも準備OK！**`);
   }
+
+  lines.push(``);
+  lines.push(`よろしくお願いします 🙇`);
 
   return lines.join("\n");
 }
