@@ -122,7 +122,7 @@ function buildHumanMessage(agent, abortedSessions, tasks) {
     lines.push(`⚠️ **${agent.name} 上一次对话被中断**（gateway 重启时正在运行）`);
   }
 
-  lines.push(`🔄 **${agent.name} 已上线**`);
+  lines.push(`🔄 **ただいま！**`);
 
   if (tasks.length > 0) {
     lines.push(`📋 待办任务:`);
