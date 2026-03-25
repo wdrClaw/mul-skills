@@ -120,36 +120,36 @@ function buildHumanMessage(agent, abortedSessions, tasks) {
 
   // 标题
   lines.push(`━━━━━━━━━━━━━━━━━━━━`);
-  lines.push(`🦞 **ただいま！戻りました～**`);
+  lines.push(`🦞 **我回来了！**`);
   lines.push(`━━━━━━━━━━━━━━━━━━━━`);
 
   // 中断警告
   if (abortedSessions.length > 0) {
     lines.push(``);
-    lines.push(`⚡ **前回の作業が中断されました**`);
+    lines.push(`⚡ **上次工作被中断了**`);
     for (const s of abortedSessions) {
-      const when = s.updatedAt ? new Date(s.updatedAt).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" }) : "不明";
-      lines.push(`　　中断: ${when}`);
+      const when = s.updatedAt ? new Date(s.updatedAt).toLocaleString("zh-CN", { timeZone: "Asia/Tokyo" }) : "未知";
+      lines.push(`　　中断时间: ${when}`);
     }
   }
 
   // 待办任务
   if (tasks.length > 0) {
     lines.push(``);
-    lines.push(`📋 **やることリスト：**`);
+    lines.push(`📋 **待办任务：**`);
     for (const t of tasks.slice(0, 5)) {
       lines.push(`　▸ ${t}`);
     }
     if (tasks.length > 5) {
-      lines.push(`　... 他 ${tasks.length - 5} 件`);
+      lines.push(`　... 还有 ${tasks.length - 5} 项`);
     }
   } else {
     lines.push(``);
-    lines.push(`✨ **タスクなし — いつでも準備OK！**`);
+    lines.push(`✨ **没有待办 — 随时待命！**`);
   }
 
   lines.push(``);
-  lines.push(`よろしくお願いします 🙇`);
+  lines.push(`老板有事尽管吩咐 🫡`);
 
   return lines.join("\n");
 }
