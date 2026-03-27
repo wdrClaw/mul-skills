@@ -1,0 +1,25 @@
+{
+  "thresholds": {
+    "context_compact_pct": 70,
+    "context_warn_pct": 85,
+    "context_critical_pct": 95,
+    "memory_max_bytes": 1024,
+    "session_max_turns": 20
+  },
+  "models": {
+    "default": "anthropic/claude-sonnet-4-20250514",
+    "heavy": "anthropic/claude-opus-4-6",
+    "heavy_keywords": ["架构", "决策", "审核", "安全审计", "重构", "设计方案"]
+  },
+  "reporting": {
+    "session_dir": "~/.openclaw/agents/main/sessions/",
+    "output_channel": "ai管理",
+    "daily_report": true
+  },
+  "memory": {
+    "memory_md_path": "MEMORY.md",
+    "vault_dir": "vault/",
+    "qmd_command": "/Users/miniwdr/.bun/bin/qmd",
+    "auto_embed_interval_hours": 24
+  }
+}
